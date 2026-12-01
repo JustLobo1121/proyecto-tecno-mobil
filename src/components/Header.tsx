@@ -1,11 +1,12 @@
-import { useState } from "react"
 import { View, Text, Pressable, Modal, Switch } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useState } from "react"
 import { Ionicons } from "@expo/vector-icons"
 import { useAuth } from "@/context/AuthContext"
 import { useTheme } from "@/context/ThemeContext"
+import { router } from "expo-router"
 
-export default function Header({ title }: { title: string }) {
+export default function Header({ title, showBack = false }: { title: string; showBack?: boolean }) {
 	const insets = useSafeAreaInsets()
 	const { isDark, toggleTheme } = useTheme()
 	const { signOut } = useAuth()
@@ -17,6 +18,11 @@ export default function Header({ title }: { title: string }) {
 				style={{ paddingTop: insets.top + 8 }}
 				className="flex-row items-center justify-between bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 px-4 pb-3 border-b border-slate-800"
 			>
+				{showBack && (
+					<Pressable onPress={() => router.back()} hitSlop={10}>
+						<Ionicons name="arrow-back" size={26} color={isDark ? "#e2e8f0" : "#0f172a"} />
+					</Pressable>
+				)}
 				<Text className="text-xl text-slate-900 dark:text-white font-bold">{title}</Text>
 
 				<Pressable

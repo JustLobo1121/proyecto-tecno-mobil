@@ -16,9 +16,9 @@ export default function AppLayout() {
   return (
     <Tabs
       screenOptions={{
-		header: ({ options, route }) => (
-      		<Header title={(options.title as string) ?? route.name} />
-    	),
+        header: ({ options, route }) => (
+          <Header title={(options.title as string) ?? route.name} />
+        ),
         tabBarActiveTintColor: "#3b82f6",
         tabBarInactiveTintColor: isDark ? "#94a3b8" : "#64748b",
         tabBarStyle: {
@@ -47,12 +47,13 @@ export default function AppLayout() {
           ),
         }}
       />
-	  <Tabs.Screen
+      <Tabs.Screen
         name="sites"
         options={{
           title: "Centros",
+          headerShown: false,
           tabBarIcon: ({ color }) => (
-            <MaterialCommunityIcons	 name="map-marker-outline" color={color as string} size={28} />
+            <MaterialCommunityIcons name="map-marker-outline" color={color as string} size={28} />
           ),
         }}
       />

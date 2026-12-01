@@ -2,9 +2,9 @@ import { FlatList, View, Text, RefreshControl } from "react-native"
 import { useMemo, useState, useCallback } from "react"
 import { router, useFocusEffect } from "expo-router"
 import { getSites, getSite } from '@/api/sites'
-import StatChip from '@/components/StatChip'
-import CenterCard from '@/components/CenterCards'
+import { CenterCard } from '@/components/Cards'
 import { RenderSkeleton } from '@/components/RenderSkeleton'
+import StatChip from '@/components/StatChip'
 
 type Summary = { ok: number; out_of_range: number; no_data: number; total: number }
 type Site = { id: string | number; name: string;[key: string]: any }
