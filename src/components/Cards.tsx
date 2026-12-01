@@ -20,7 +20,7 @@ const statusStyles = {
     value: "text-red-600 dark:text-red-400",
   },
   no_data: {
-    card: "bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800",
+    card: "bg-red-100 dark:bg-red-900/50 border-red-300 dark:border-red-800",
     value: "text-slate-500 dark:text-slate-400",
   },
 } as const

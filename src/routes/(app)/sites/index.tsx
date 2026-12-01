@@ -25,6 +25,7 @@ export default function SitesView() {
     const [sensorSummaries, setSensorSummaries] = useState<Record<string, Summary>>({})
     const [loading, setLoading] = useState(true)
     const [refreshing, setRefreshing] = useState(false)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const [error, setError] = useState(null)
 
     const loadData = useCallback(async () => {

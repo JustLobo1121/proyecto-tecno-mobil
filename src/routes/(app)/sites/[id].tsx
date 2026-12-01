@@ -1,16 +1,19 @@
 import { useLocalSearchParams, Stack, router, useFocusEffect } from "expo-router"
-import { View, Text, ActivityIndicator, FlatList, Pressable } from "react-native"
+import { View, Text, ActivityIndicator, FlatList, Pressable, RefreshControl } from "react-native"
 import MapView, { Marker } from "react-native-maps"
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { getSite } from "@/api/sites"
 import { SensoresCard } from "@/components/Cards"
+import Toast from '@/components/Toast'
 import { Ionicons } from "@expo/vector-icons"
 
 export default function CenterDetail() {
-  const { id } = useLocalSearchParams<{ id: string }>()
+  const { id, created } = useLocalSearchParams<{ id: string; created?: string }>()
   const [site, setSite] = useState<any>(null)
   const [loading, setLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [toastVisible, setToastVisible] = useState(false)
 
   const load = useCallback(async () => {
     try {
@@ -29,6 +32,20 @@ export default function CenterDetail() {
       load()
     }, [load])
   )
+
+  useEffect(() => {
+    if (created) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setToastVisible(true)
+      router.setParams({ created: undefined })
+    }
+  }, [created])
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true)
+    await load()
+    setRefreshing(false)
+  }, [load])
 
   if (loading) {
     return (
@@ -70,6 +87,14 @@ export default function CenterDetail() {
         data={sensors}
         keyExtractor={(s) => String(s.id)}
         renderItem={({ item }) => <SensoresCard sensor={item} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor="#3b82f6"
+            colors={["#3b82f6"]}
+          />
+        }
         ListHeaderComponent={
           <View className="gap-5 mb-2 pt-2">
             <View className="gap-2">
@@ -87,9 +112,6 @@ export default function CenterDetail() {
                 Área: {site.area}{site.code ? `  ·  Código: ${site.code}` : ""}
               </Text>
             </View>
-            <Text className="text-lg font-bold text-slate-900 dark:text-white">
-              {sensors.length} Sensores
-            </Text>
             <View className="flex-row items-center justify-between">
               <Text className="text-lg font-bold text-slate-900 dark:text-white">
                 Sensores instalados ({sensors.length})
@@ -132,6 +154,11 @@ export default function CenterDetail() {
             </View>
           </View>
         }
+      />
+      <Toast
+        message="Sensor creado con éxito"
+        visible={toastVisible}
+        onHide={() => setToastVisible(false)}
       />
     </>
   )

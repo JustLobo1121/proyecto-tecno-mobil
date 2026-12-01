@@ -48,7 +48,10 @@ export default function NewSensor() {
           oxygen_max: Number(max),
         }),
       })
-      router.back()
+      router.dismissTo({
+        pathname: "/sites/[id]",
+        params: { id: String(siteId), created: String(Date.now()) },
+      })
     } catch (e: any) {
       setError(e.message)
     } finally {
@@ -86,9 +89,8 @@ export default function NewSensor() {
               <Pressable
                 key={l.value}
                 onPress={() => setPosition(l.value)}
-                className={`flex-1 py-3 rounded-xl items-center ${
-                  active ? "bg-blue-600" : "bg-slate-100 dark:bg-slate-800"
-                }`}
+                className={`flex-1 py-3 rounded-xl items-center ${active ? "bg-blue-600" : "bg-slate-100 dark:bg-slate-800"
+                  }`}
               >
                 <Text className={active ? "text-white font-semibold" : "text-slate-800 dark:text-slate-200 font-medium"}>
                   {l.label}
