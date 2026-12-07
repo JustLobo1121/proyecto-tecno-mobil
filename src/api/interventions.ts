@@ -1,11 +1,11 @@
 import { apiFetch, toQuery } from "./client"
 
-export const getInterventions = (param: any) => apiFetch(`/interventions${toQuery(param)}?status=open`)
+export const getInterventions = (params: Record<string, any> = {}) =>
+    apiFetch(`/interventions${toQuery({ status: "open", ...params })}`)
 
-export const closeInterventions = (data: any) => {
-    apiFetch("/interventions", {
+export const closeIntervention = (id: string | number, data: { outcome: string; notes?: string }) =>
+    apiFetch(`/interventions/${id}`, {
         method: "PATCH",
-        headers: { "Content-type": "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
     })
-}
