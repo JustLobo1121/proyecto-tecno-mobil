@@ -8,7 +8,6 @@ export default function InterventionDetail() {
 
     return (
         <View className="flex-1 bg-white dark:bg-slate-900">
-            <Header title="Intervención" showBack />
             <View className="flex-1 items-center justify-center gap-3 px-6">
                 <Ionicons name="construct-outline" size={72} color="#475569" />
                 <Text className="text-2xl font-bold text-slate-900 dark:text-white">En construcción</Text>

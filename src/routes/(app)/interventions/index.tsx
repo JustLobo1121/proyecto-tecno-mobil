@@ -153,7 +153,7 @@ export default function InterventionsView() {
                     reason={item.reason}
                     ago={timeAgo(item.created_at)}
                     onPress={() => {
-                        router.push({ pathname: "/intervention", params: { id: String(item.id) } })
+                        router.push({ pathname: "/interventions/[id]", params: { id: String(item.id) } })
                     }}
                 />
             )}

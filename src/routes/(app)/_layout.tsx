@@ -39,9 +39,10 @@ export default function AppLayout() {
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="interventions"
         options={{
           title: "Intervenciones",
+          headerShown: false,
           tabBarIcon: ({ color }) => (
             <Ionicons name="clipboard-outline" color={color as string} size={28} />
           ),
@@ -57,10 +58,6 @@ export default function AppLayout() {
           ),
         }}
       />
-
-     <Tabs.Screen 
-      name="intervention" 
-      options={{ href: null, headerShown: false }} />
     </Tabs>
   )
 }
