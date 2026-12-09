@@ -8,7 +8,7 @@ const POSITIONS = [
   { value: "ponton", label: "Pontón" },
 ]
 
-const inputClass =
+export const inputClass =
   "w-full bg-white dark:bg-slate-800 text-slate-900 dark:text-white px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 focus:border-blue-600"
 const labelClass = "text-base font-medium text-slate-900 dark:text-slate-100"
 

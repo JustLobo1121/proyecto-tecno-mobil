@@ -6,6 +6,7 @@ import { Picker } from "@react-native-picker/picker"
 import { useEffect, useState } from "react"
 import { closeIntervention } from "@/api/interventions"
 import { Ionicons } from "@expo/vector-icons"
+import { inputClass } from "../sites/new-sensor"
 
 
 export default function InterventionDetail() {
@@ -17,6 +18,15 @@ export default function InterventionDetail() {
     const [closing, setClosing] = useState(false)
 
     const confirmCloseIntervention = () => {
+        if (!outcome) {
+            Alert.alert(
+            "Oops!",
+            `Debe seleccionar el resultado de la intervención.`,
+            [
+                { text: "OK", style: "default" }
+            ])
+            return
+        }
         Alert.alert(
         "Cerrar intervención",
         `Esto cerrará la intervención asociada al centro ${siteName}.\nEsta acción NO SE PUEDE DESHACER.`,
@@ -71,9 +81,10 @@ export default function InterventionDetail() {
                     </View>
                     <Text className="text-xl font-bold text-slate-900 dark:text-white py-2">Notas</Text>
                     <TextInput
-                        className="border border-slate-300 dark:border-slate-600 rounded-xl overflow-hidden"
+                        className={inputClass}
                         multiline
                         placeholder="Opcional"
+                        placeholderTextColor="#94a3b8"
                         onChangeText={setNotes}
                     />
                 </View>
