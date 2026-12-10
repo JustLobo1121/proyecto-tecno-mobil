@@ -62,10 +62,10 @@ export default function InterventionDetail() {
                         </View>
                     </Pressable>
                 <Text className="text-slate-500 dark:text-slate-400">Sensor asociado</Text>
-                <Text className="text-2xl font-bold text-slate-900 dark:text-white">{sensorName}</Text>
+                <Text className="text-2xl font-bold text-slate-900 dark:text-white">{sensorName || "Sin sensor asociado"}</Text>
                 <Text className="text-slate-500 dark:text-slate-400">Lectura de oxígeno</Text>
                 <View className="flex-row">
-                    <Text className={`text-2xl font-bold ${s.value}`}>{lastReading}</Text>
+                    <Text className={`text-2xl font-bold ${s.value}`}>{lastReading || "---"}</Text>
                     <Text className="text-2xl font-bold text-slate-900 dark:text-white"> mg/L</Text>
                 </View>
                 <Text className="text-slate-500 dark:text-slate-400">Rango aceptable: {oxygenMin} mg/L-{oxygenMax} mg/L</Text>
