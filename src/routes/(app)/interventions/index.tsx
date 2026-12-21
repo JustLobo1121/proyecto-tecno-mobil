@@ -152,9 +152,26 @@ export default function InterventionsView() {
                     status={statusOf(item)}
                     reason={item.reason}
                     ago={timeAgo(item.created_at)}
-                    onPress={() => {
-                        router.push({ pathname: "/interventions/[id]", params: { id: String(item.id) } })
+                                        onPress={() => {
+                        const s = sensorOf(item);
+                        router.push({
+                            pathname: "/interventions/[id]",
+                            params: {
+                                id: String(item.id),
+                                siteId: String(item.site_id),
+                                siteName: siteName(item.site_id),
+                                reason: item.reason ?? "",
+                                createdAt: item.created_at ?? "",
+                                openedBy: (item as any).opened_by ?? (item as any).created_by ?? "Administrador",
+                                sensorName: s?.sensor_name ?? "",
+                                sensorMedition: s ? mapMedition(s.medition) : "",
+                                sensorValue: s?.last_reading ? String(s.last_reading.value) : "",
+                                sensorRange: s ? `${s.oxygen_min} - ${s.oxygen_max}` : "",
+                                sensorStatus: s?.status ?? "",
+                            },
+                        });
                     }}
+
                 />
             )}
         />
