@@ -160,7 +160,6 @@ export default function InterventionsView() {
                                 params: {
                                     id: String(item.id),
                                     siteId: String(item.site_id),
-                                    sensorId: String(item.sensor_id),
                                     siteName: siteName(item.site_id),
                                     sensorName: item.sensor_id ? sensorOf(item).sensor_name : null,
                                     lastReading: item.sensor_id ? String(sensorOf(item).last_reading.value): null,
@@ -169,6 +168,8 @@ export default function InterventionsView() {
                                     openedBy: item.opened_by,
                                     createdAt: item.created_at,
                                     status: item.sensor_id ? sensorOf(item).status : null,
+                                    reason: item.reason,
+                                    type: item.sensor_id ? mapMedition(sensorOf(item).medition) : null,
                                 }
                             })
                         }}

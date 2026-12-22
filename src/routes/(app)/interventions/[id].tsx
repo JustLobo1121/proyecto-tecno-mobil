@@ -3,13 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, TextInput, ActivityIndicator 
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { closeIntervention } from "@/api/interventions";
 import { timeAgo } from "@/utils/interventions";
-
-const OUTCOMES = [
-  { value: "back_online", label: "Volvió en línea" },
-  { value: "replaced", label: "Reemplazado" },
-  { value: "reconfigured", label: "Reconfigurado" },
-  { value: "no_fault_found", label: "Sin falla encontrada" },
-];
+import { outcomes } from "@/api/mappings";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string }> = {
   ok: { label: "Transmitiendo", color: "text-emerald-600" },
@@ -22,14 +16,15 @@ export default function InterventionDetail() {
     id: string;
     siteId: string;
     siteName: string;
-    reason: string;
-    createdAt: string;
-    openedBy: string;
     sensorName: string;
-    sensorMedition: string;
-    sensorValue: string;
-    sensorRange: string;
-    sensorStatus: string;
+    lastReading: string;
+    oxygenMin: string;
+    oxygenMax: string;
+    openedBy: string;
+    createdAt: string;
+    status: string;
+    reason: string;
+    type: string;
   }>();
 
   const router = useRouter();
@@ -39,8 +34,8 @@ export default function InterventionDetail() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const sensorStatus = params.sensorStatus
-    ? STATUS_CONFIG[params.sensorStatus] ?? { label: params.sensorStatus, color: "text-slate-500" }
+  const sensorStatus = params.status
+    ? STATUS_CONFIG[params.status] ?? { label: params.status, color: "text-slate-500" }
     : null;
 
   const handleClose = async () => {
@@ -53,11 +48,11 @@ export default function InterventionDetail() {
     setErrorMsg(null);
 
     try {
-      await closeIntervention(params.id, {
+      const res = await closeIntervention(params.id, {
         outcome: selectedOutcome,
-        ...(notes.trim() ? { notes: notes.trim() } : {}),
+        ...(notes.trim() ? { outcome_notes: notes.trim() } : {}),
       });
-      router.back();
+      router.dismissTo({ pathname: "/interventions", params: { closedAt: res.closed_at } })
     } catch (err: any) {
       const msg = String(err?.message || err || "");
       if (msg.includes("409") || err?.status === 409) {
@@ -150,12 +145,12 @@ export default function InterventionDetail() {
                       {params.sensorName}
                     </Text>
                     <Text className="text-xs font-medium text-slate-400 uppercase">
-                      {params.sensorMedition}
+                      {params.type}
                     </Text>
                   </View>
-                  {params.sensorValue !== "" && (
+                  {params.lastReading !== "" && (
                     <Text className={`text-base font-bold ${sensorStatus?.color}`}>
-                      {params.sensorValue}{" "}
+                      {params.lastReading}{" "}
                       <Text className="text-xs font-normal text-slate-500">mg/L</Text>
                     </Text>
                   )}
@@ -171,7 +166,7 @@ export default function InterventionDetail() {
                   <View className="flex-row justify-between">
                     <Text className="text-sm text-slate-500">Rango esperado</Text>
                     <Text className="text-sm font-medium text-slate-900 dark:text-white">
-                      {params.sensorRange}
+                      {params.oxygenMin} - {params.oxygenMax} mg/L
                     </Text>
                   </View>
                   <View className="flex-row justify-between">
@@ -226,7 +221,7 @@ export default function InterventionDetail() {
                 <Text className="text-sm font-medium text-slate-700 dark:text-slate-300">
                   Resultado de la revisión
                 </Text>
-                {OUTCOMES.map((item) => {
+                {outcomes.map((item) => {
                   const isSelected = selectedOutcome === item.value;
                   return (
                     <TouchableOpacity
@@ -250,7 +245,7 @@ export default function InterventionDetail() {
                             : "text-slate-800 dark:text-slate-200")
                         }
                       >
-                        {item.label}
+                        {item.string}
                       </Text>
                     </TouchableOpacity>
                   );
