@@ -200,7 +200,7 @@ export default function InterventionDetail() {
                   </Text>
                 </View>
               </View>
-            )}
+            )}S
           </View>
         </View>
 
@@ -212,7 +212,7 @@ export default function InterventionDetail() {
               className="py-3.5 px-4 rounded-xl border border-blue-600 items-center"
             >
               <Text className="text-blue-600 font-semibold text-base">
-                Cerrar intervención
+                Cerrar intervención...
               </Text>
             </TouchableOpacity>
           ) : (
