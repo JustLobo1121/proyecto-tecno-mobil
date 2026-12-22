@@ -32,15 +32,14 @@ export default function LoginView() {
             await signIn(data.access_token)
             router.replace("/interventions")
         } catch (e: any) {
-            console.error("Error en login:", e)
             if (e instanceof ApiError && (e.status === 400 || e.status === 401)) {
-                setError("Usuario o contraseña incorrectos")
+                setError(`Usuario o contraseña incorrectos. (${e.status})`)
             } else if (e instanceof ApiError && e.status === 409) {
-                setError("Conflicto con la sesión actual. Intenta nuevamente")
+                setError(`Conflicto con la sesión actual. Intenta nuevamente. (${e.status})`)
             } else if (e instanceof ApiError) {
-                setError("Error del servidor. Intenta más tarde")
+                setError(`Error del servidor. Intenta más tarde. (${e.status})`)
             } else {
-                setError("No se pudo conectar con el servidor")
+                setError("No se pudo conectar con el servidor.")
             }
         } finally {
             setLoading(false)

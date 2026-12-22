@@ -60,11 +60,11 @@ export default function InterventionDetail() {
       if (status === 400) {
         setErrorMsg(`Los datos de cierre no son válidos: ${err.message}`);
       } else if (status === 409 || msg.includes("409")) {
-        setErrorMsg("Esta intervención ya fue cerrada previamente por otro técnico.");
+        setErrorMsg(`Esta intervención ya fue cerrada previamente por otro técnico. (${status})`);
       } else if (status === 401 || status === 403 || msg.includes("401") || msg.includes("403")) {
-        setErrorMsg("No tienes permisos o tu sesión expiró. Vuelve a iniciar sesión.");
+        setErrorMsg(`No tienes permisos o tu sesión expiró. Vuelve a iniciar sesión. (${status})`);
       } else {
-        setErrorMsg("Error de conexión al guardar. Revisa tu señal e inténtalo de nuevo.");
+        setErrorMsg(`Error de conexión al guardar. Revisa tu señal e inténtalo de nuevo. (${status})`);
       }
     } finally {
       setSubmitting(false);

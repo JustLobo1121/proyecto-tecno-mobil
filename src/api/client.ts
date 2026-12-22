@@ -24,7 +24,7 @@ export async function apiFetch<T = any>(path: string, options: RequestInit = {})
     if (res.status === 401 && token) {
         await SecureStorage.deleteItemAsync(TOKEN_KEY)
         onUnauthorized?.()
-        throw new ApiError(401, "Sesion expirada")
+        throw new ApiError(401, "Sesion expirada. (401)")
     }
 
     if (!res.ok) {
@@ -35,7 +35,7 @@ export async function apiFetch<T = any>(path: string, options: RequestInit = {})
     } else if (Array.isArray(body?.detail)) {
         msg = body.detail.map((d: any) => d.msg).join(", ")
     }
-    throw new ApiError(res.status, msg)
+    throw new ApiError(res.status, `${msg} (${res.status})`)
 }
 
     if (res.status === 204) return undefined as T
