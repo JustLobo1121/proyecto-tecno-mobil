@@ -1,18 +1,14 @@
-import { Redirect, Tabs } from "expo-router"
+import { Tabs } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { useAuth } from "@/context/AuthContext"
-import { useTheme } from '@/context/ThemeContext'
+import { useTheme } from "@/context/ThemeContext"
 import Header from "@/components/Header"
 
 export default function AppLayout() {
-  const { session, isLoading } = useAuth()
   const { isDark } = useTheme()
   const insets = useSafeAreaInsets()
 
-  if (isLoading) return null;
-  if (!session) return <Redirect href="/login" />;
   return (
     <Tabs
       screenOptions={{

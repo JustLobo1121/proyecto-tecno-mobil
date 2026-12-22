@@ -4,7 +4,7 @@ interface Mapping {
 }
 
 const meditions: Mapping[] = [{value: "oxygen", string: "Oxígeno"}]
-const outcomes: Mapping[] = [
+export const outcomes: Mapping[] = [
     {value: "reconfigured", string: "Sensor reconfigurado"},
     {value: "replaced", string: "Sensor reemplazado"},
     {value: "back_online", string: "Sensor operativo"},

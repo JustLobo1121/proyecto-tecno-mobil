@@ -8,7 +8,7 @@ const POSITIONS = [
   { value: "ponton", label: "Pontón" },
 ]
 
-const inputClass =
+export const inputClass =
   "w-full bg-white dark:bg-slate-800 text-slate-900 dark:text-white px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 focus:border-blue-600"
 const labelClass = "text-base font-medium text-slate-900 dark:text-slate-100"
 
@@ -23,8 +23,20 @@ export default function NewSensor() {
   const [error, setError] = useState("")
 
   const handleSave = async () => {
-    if (name.trim() === "" || depth === "" || min === "" || max === "") {
-      setError("Completa todos los campos")
+    if (name.trim() === "") {
+      setError("Completa el nombre del sensor") 
+      return 
+    }
+    if (depth === "") {
+      setError("Completa la profundidad del sensor") 
+      return
+    }
+    if (min === "") {
+      setError("Completa el rango minimo del sensor") 
+      return
+    }
+    if (max === "") {
+      setError("Completa el rango maximo del sensor") 
       return
     }
     if (Number(min) >= Number(max)) {
@@ -107,7 +119,7 @@ export default function NewSensor() {
           value={depth}
           onChangeText={setDepth}
           keyboardType="decimal-pad"
-          placeholder="10"
+          placeholder="10.0"
           placeholderTextColor="#94a3b8"
           className={inputClass}
         />

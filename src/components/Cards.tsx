@@ -10,7 +10,7 @@ type Props = {
   onPress: () => void
 }
 
-const statusStyles = {
+export const statusStyles = {
   ok: {
     card: "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700",
     value: "text-green-600 dark:text-green-400",

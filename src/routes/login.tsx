@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useAuth } from "../context/AuthContext"
 import { apiFetch } from "@/api/client"
 import { Ionicons } from "@expo/vector-icons"
+import { router } from "expo-router";
 
 export default function LoginView() {
     const [user, setUser] = useState(String)
@@ -29,6 +30,7 @@ export default function LoginView() {
                 body: new URLSearchParams({ username: user.trim(), password }).toString(),
             })
             await signIn(data.access_token)
+            router.replace("/interventions")
         } catch (e: any) {
             console.error("Error en login:", e)
             setError("Usuario o contraseña incorrectos")

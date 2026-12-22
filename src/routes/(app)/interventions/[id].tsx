@@ -76,7 +76,6 @@ export default function InterventionDetail() {
     <View className="flex-1 bg-white dark:bg-slate-900">
       <ScrollView className="flex-1 px-5 pt-4" contentContainerClassName="pb-10">
         
-        {/* Encabezado */}
         <View className="pb-4 border-b border-slate-200 dark:border-slate-800">
           <View className="flex-row items-center justify-between">
             <Text className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -94,7 +93,6 @@ export default function InterventionDetail() {
           </Text>
         </View>
 
-        {/* Sección 1: Comentario / Motivo de quien abrió la intervención */}
         <View className="mt-5">
           <Text className="text-lg font-bold text-slate-900 dark:text-white mb-3">
             Detalle del reporte
@@ -126,7 +124,6 @@ export default function InterventionDetail() {
           </View>
         </View>
 
-        {/* Sección 2: Información del Centro y Sensor */}
         <View className="mt-6">
           <View className="flex-row items-center justify-between mb-3">
             <Text className="text-lg font-bold text-slate-900 dark:text-white">
@@ -200,11 +197,10 @@ export default function InterventionDetail() {
                   </Text>
                 </View>
               </View>
-            )}S
+            )}
           </View>
         </View>
 
-        {/* Formulario opcional para cerrar */}
         <View className="mt-7">
           {!showCloseForm ? (
             <TouchableOpacity
