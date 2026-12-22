@@ -115,7 +115,7 @@ export default function SitesView() {
                 />
             }
             ListHeaderComponent={
-                <View className="gap-3 mb-1">
+                <View className="gap-3 mb-1 py-3">
                     <View className="flex-row gap-2">
                         <StatChip value={sensorTotals.out_of_range} label="En alerta" variant="warning" />
                         <StatChip value={sensorTotals.no_data} label="Sin señal" variant="danger" />

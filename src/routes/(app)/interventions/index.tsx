@@ -6,6 +6,7 @@ import { Ionicons } from "@expo/vector-icons"
 import StatChip from "@/components/StatChip"
 import { RenderSkeleton } from "@/components/RenderSkeleton"
 import { InterventionCard } from "@/components/InterventionCard"
+import { SitePicker } from "@/components/sitePicker"
 import { mapMedition } from "@/api/mappings"
 import { useSitesOverview } from "@/hooks/useSitesOverview"
 import { useInterventions } from "@/hooks/useInterventions"
@@ -94,7 +95,7 @@ export default function InterventionsView() {
                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#3b82f6" colors={["#3b82f6"]} />
                 }
                 ListHeaderComponent={
-                    <View className="gap-3 mb-1">
+                    <View className="gap-3 mb-1 py-3">
                         <View className="flex-row gap-2">
                             <StatChip value={overview.totals.out_of_range} label="En alerta" variant="warning" />
                             <StatChip value={overview.totals.no_data} label="Sin señal" variant="danger" />
@@ -102,18 +103,7 @@ export default function InterventionsView() {
                         </View>
 
                         <Text className="text-slate-500 dark:text-slate-400">{loading ? "Cargando…" : summary}</Text>
-
-                        <View className="border border-slate-300 dark:border-slate-600 rounded-xl overflow-hidden">
-                            <Picker
-                                selectedValue={siteId ?? ""}
-                                onValueChange={(v) => setSiteId(v === "" ? null : String(v))}
-                            >
-                                <Picker.Item label="Centro: Todos" value="" />
-                                {overview.sites.map((s) => (
-                                    <Picker.Item key={s.id} label={`Centro: ${s.name}`} value={s.id} />
-                                ))}
-                            </Picker>
-                        </View>
+                        <SitePicker siteId={siteId ?? ""} setSiteId={setSiteId} overview={overview}/>
 
                         <View className="flex-row gap-2">
                             {SORTS.map((s) => {

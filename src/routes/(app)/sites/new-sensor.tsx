@@ -23,8 +23,20 @@ export default function NewSensor() {
   const [error, setError] = useState("")
 
   const handleSave = async () => {
-    if (name.trim() === "" || depth === "" || min === "" || max === "") {
-      setError("Completa todos los campos")
+    if (name.trim() === "") {
+      setError("Completa el nombre del sensor") 
+      return 
+    }
+    if (depth === "") {
+      setError("Completa la profundidad del sensor") 
+      return
+    }
+    if (min === "") {
+      setError("Completa el rango minimo del sensor") 
+      return
+    }
+    if (max === "") {
+      setError("Completa el rango maximo del sensor") 
       return
     }
     if (Number(min) >= Number(max)) {
@@ -107,7 +119,7 @@ export default function NewSensor() {
           value={depth}
           onChangeText={setDepth}
           keyboardType="decimal-pad"
-          placeholder="10"
+          placeholder="10.0"
           placeholderTextColor="#94a3b8"
           className={inputClass}
         />

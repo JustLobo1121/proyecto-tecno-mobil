@@ -58,7 +58,7 @@ export default function InterventionDetail() {
                     <Pressable onPress={() => {router.push({ pathname: "/sites/[id]", params: { id: String(siteId) } })}}>
                         <View className="flex-row items-center">
                             <Text className="text-2xl font-bold text-slate-900 dark:text-white">{siteName}</Text>
-                            <Ionicons name="chevron-forward" size={16} color="#1349c7" />
+                            <Ionicons name="chevron-forward" size={20} color="#1349c7" />
                         </View>
                     </Pressable>
                 <Text className="text-slate-500 dark:text-slate-400">Sensor asociado</Text>
