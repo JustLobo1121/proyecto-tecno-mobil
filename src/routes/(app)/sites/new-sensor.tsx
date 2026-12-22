@@ -23,11 +23,12 @@ export default function NewSensor() {
   const [error, setError] = useState("")
 
   const handleSave = async () => {
+    const depthNum = Number(depth)
     if (name.trim() === "") {
       setError("Completa el nombre del sensor") 
       return 
     }
-    if (depth === "") {
+    if (!depthNum) {
       setError("Completa la profundidad del sensor") 
       return
     }
