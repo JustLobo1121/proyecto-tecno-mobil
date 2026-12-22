@@ -212,7 +212,7 @@ export default function InterventionDetail() {
               className="py-3.5 px-4 rounded-xl border border-blue-600 items-center"
             >
               <Text className="text-blue-600 font-semibold text-base">
-                Atender y cerrar intervención
+                Cerrar intervención
               </Text>
             </TouchableOpacity>
           ) : (
