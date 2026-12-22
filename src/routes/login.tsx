@@ -1,7 +1,7 @@
 import { View, TextInput, Text, Pressable } from "react-native"
 import { useState } from 'react'
 import { useAuth } from "../context/AuthContext"
-import { apiFetch } from "@/api/client"
+import { apiFetch, ApiError } from "@/api/client"
 import { Ionicons } from "@expo/vector-icons"
 import { router } from "expo-router";
 
@@ -33,7 +33,15 @@ export default function LoginView() {
             router.replace("/interventions")
         } catch (e: any) {
             console.error("Error en login:", e)
-            setError("Usuario o contraseña incorrectos")
+            if (e instanceof ApiError && (e.status === 400 || e.status === 401)) {
+                setError("Usuario o contraseña incorrectos")
+            } else if (e instanceof ApiError && e.status === 409) {
+                setError("Conflicto con la sesión actual. Intenta nuevamente")
+            } else if (e instanceof ApiError) {
+                setError("Error del servidor. Intenta más tarde")
+            } else {
+                setError("No se pudo conectar con el servidor")
+            }
         } finally {
             setLoading(false)
         }

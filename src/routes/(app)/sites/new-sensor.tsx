@@ -1,7 +1,7 @@
 import { View, Text, TextInput, Pressable, ScrollView, ActivityIndicator } from "react-native"
 import { useLocalSearchParams, router } from "expo-router"
 import { useState } from "react"
-import { apiFetch } from "@/api/client"
+import { apiFetch, ApiError } from "@/api/client"
 
 const POSITIONS = [
   { value: "jaula", label: "Jaula" },
@@ -66,7 +66,13 @@ export default function NewSensor() {
         params: { id: String(siteId), created: String(Date.now()) },
       })
     } catch (e: any) {
-      setError(e.message)
+      if (e instanceof ApiError && e.status === 400) {
+        setError(`Datos inválidos: ${e.message}`)
+      } else if (e instanceof ApiError && e.status === 409) {
+        setError(`Ya existe un sensor con esos datos: ${e.message}`)
+      } else {
+        setError(e.message)
+      }
     } finally {
       setSaving(false)
     }

@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { closeIntervention } from "@/api/interventions";
 import { timeAgo } from "@/utils/interventions";
 import { outcomes } from "@/api/mappings";
+import { ApiError } from "@/api/client";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string }> = {
   ok: { label: "Transmitiendo", color: "text-emerald-600" },
@@ -54,10 +55,13 @@ export default function InterventionDetail() {
       });
       router.dismissTo({ pathname: "/interventions", params: { closedAt: res.closed_at } })
     } catch (err: any) {
+      const status = err instanceof ApiError ? err.status : undefined;
       const msg = String(err?.message || err || "");
-      if (msg.includes("409") || err?.status === 409) {
+      if (status === 400) {
+        setErrorMsg(`Los datos de cierre no son válidos: ${err.message}`);
+      } else if (status === 409 || msg.includes("409")) {
         setErrorMsg("Esta intervención ya fue cerrada previamente por otro técnico.");
-      } else if (msg.includes("401") || msg.includes("403")) {
+      } else if (status === 401 || status === 403 || msg.includes("401") || msg.includes("403")) {
         setErrorMsg("No tienes permisos o tu sesión expiró. Vuelve a iniciar sesión.");
       } else {
         setErrorMsg("Error de conexión al guardar. Revisa tu señal e inténtalo de nuevo.");
